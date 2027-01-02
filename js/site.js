@@ -41,8 +41,8 @@
   const start = () => {
     if (W === stage.clientWidth && H === stage.clientHeight) return;
     W = stage.clientWidth; H = stage.clientHeight; trees = [plant(left, 1, 7), plant(right, -1, 23)];
-    const near = (tips, x, y) => (tips.length ? tips : [[x, y]]).reduce((a, b) => Math.hypot(b[0] - x, b[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? b : a);
-    perches = [near(phone ? trees[1].tips.filter(t => t[1] > H * .45 + W * .19 + 92 && t[0] < W) : trees[1].tips, W * .8, H * (phone ? .7 : .3)), near(phone ? trees[0].tips.filter(t => t[1] < H * .45 - W * .19 - 6 && t[0] > 0) : trees[0].tips, W * .2, H * (phone ? .22 : .36))];
+    const tall = phone && H > W, near = (tips, x, y) => (tips.length ? tips : [[x, y]]).reduce((a, b) => Math.hypot(b[0] - x, b[1] - y) < Math.hypot(a[0] - x, a[1] - y) ? b : a);
+    perches = [near(tall ? trees[1].tips.filter(t => t[1] > H * .45 + W * .19 + 92 && t[0] < W) : trees[1].tips, W * .8, H * (tall ? .7 : .3)), near(tall ? trees[0].tips.filter(t => t[1] < H * .45 - W * .19 - 6 && t[0] > 0) : trees[0].tips, W * .2, H * (tall ? .22 : .36))];
     if (clock >= 1) trees.forEach(t => t.grow(1));
   };
   M.resize.push(start); start();
